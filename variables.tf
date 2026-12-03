@@ -22,6 +22,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.logic_app_integration_account_maps : (
+        (length(v.name) >= 0 && length(v.name) <= 80) && (can(regex("^[A-Za-z0-9-().]+$", v.name)))
+      )
+    ])
+    error_message = "all of: must be between 0 and 80 characters; contains only letters, numbers, dots, parentheses and hyphens"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.logic_app_integration_account_maps : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -46,10 +54,34 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.logic_app_integration_account_maps : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.logic_app_integration_account_maps : (
+        can(regex("^[\\w-().]{1,80}$", v.integration_account_name))
+      )
+    ])
+    error_message = "Integration name can contain only letters, numbers, '_','-', '(', ')' or '.'"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.logic_app_integration_account_maps : (
         length(v.content) > 0
       )
     ])
     error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.logic_app_integration_account_maps : (
+        contains(["Liquid", "NotSpecified", "Xslt", "Xslt30", "Xslt20"], v.map_type)
+      )
+    ])
+    error_message = "must be one of: Liquid, NotSpecified, Xslt, Xslt30, Xslt20"
   }
   validation {
     condition = alltrue([
@@ -59,6 +91,5 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
