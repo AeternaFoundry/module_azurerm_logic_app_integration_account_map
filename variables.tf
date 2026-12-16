@@ -92,7 +92,7 @@ EOT
         contains(["Liquid", "NotSpecified", "Xslt", "Xslt30", "Xslt20"], v.map_type)
       )
     ])
-    error_message = "must be one of: Liquid, NotSpecified, Xslt, Xslt30, Xslt20"
+    error_message = "must be one of: \"Liquid\", \"NotSpecified\", \"Xslt\", \"Xslt30\", \"Xslt20\""
   }
   validation {
     condition = alltrue([
